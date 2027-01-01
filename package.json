@@ -1,0 +1,93 @@
+{
+  "name": "payload-invoicing",
+  "version": "0.2.0",
+  "description": "Provider-agnostic invoicing runtime for PayloadCMS — issues an invoice per order, archives the PDF to storage, and serves it through an access-controlled endpoint",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./collections": {
+      "import": {
+        "types": "./dist/collections.d.ts",
+        "default": "./dist/collections.js"
+      },
+      "require": {
+        "types": "./dist/collections.d.cts",
+        "default": "./dist/collections.cjs"
+      }
+    },
+    "./hooks": {
+      "import": {
+        "types": "./dist/hooks.d.ts",
+        "default": "./dist/hooks.js"
+      },
+      "require": {
+        "types": "./dist/hooks.d.cts",
+        "default": "./dist/hooks.cjs"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm check:release && pnpm typecheck && pnpm test && pnpm build && pnpm test:types",
+    "test:e2e": "node --experimental-strip-types --test e2e/invoices.test.ts",
+    "check:release": "node scripts/check-release.mjs",
+    "test:types": "tsc --noEmit --skipLibCheck --strict --module node16 --moduleResolution node16 scripts/consumer.cts"
+  },
+  "keywords": [
+    "payload",
+    "payloadcms",
+    "ecommerce",
+    "invoice",
+    "invoicing",
+    "vat",
+    "accounting"
+  ],
+  "author": "blaze IT s.r.o.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blazeITHugo/payload-invoicing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/blazeITHugo/payload-invoicing/issues"
+  },
+  "homepage": "https://github.com/blazeITHugo/payload-invoicing#readme",
+  "peerDependencies": {
+    "@payloadcms/db-postgres": "^3.90.0",
+    "payload": "^3.90.0",
+    "payload-payment-shared": "^0.3.0"
+  },
+  "devDependencies": {
+    "@payloadcms/db-postgres": "3.97.0",
+    "@types/node": "^24.0.0",
+    "payload": "3.97.0",
+    "payload-payment-shared": "^0.3.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "3.2.7"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "packageManager": "pnpm@11.18.0"
+}
