@@ -467,7 +467,7 @@ test('transactional queue, retry and private PDF downloads through Payload REST'
       await run()
       const final = await row()
       assert.equal(final.status, 'archived')
-      assert.deepEqual(final.reconciliationLog.map(entry => entry.action), ['hold', action.split('/')[0]])
+      assert.deepEqual(final.reconciliationLog.map((entry: { action: string }) => entry.action), ['hold', action.split('/')[0]])
       assert.equal(calls, before + (action.startsWith('release') ? 1 : 0))
     }
   })
